@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Interactiva: Derechos Humanos y DIH - SENA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght=300;400;600;700&display=swap');
+        
+        :root {
+            --sena-orange: #ff6b00;
+            --sena-blue: #00324d;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .step-active { display: block; animation: fadeIn 0.5s ease-out; }
+        .step-inactive { display: none; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .sena-card {
+            border-left: 5px solid var(--sena-orange);
+        }
+
+        .progress-bar {
+            transition: width 0.3s ease-in-out;
+        }
+
+        /* Contenedor responsivo para videos de proporción 16:9 */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 0.75rem;
+            background-color: #000;
+        }
+        
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Canal Aria Live para anuncios de estado WCAG 4.1.3 -->
+    <div id="accessible-announcer" class="sr-only" aria-live="polite"></div>
+
+    <!-- Header / Barra de Progreso General -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm border-b border-gray-100">
+        <div class="max-w-4xl mx-auto p-4">
+            <div class="flex justify-between items-center mb-2">
+                <!-- Logotipo e Identificación del Curso -->
+                <div class="flex items-center gap-3">
+                    <img src="imágenes/sena.png" alt="Logo SENA" class="h-10 w-auto object-contain" onerror="handleLogoError(this)">
+                    <div class="border-l border-gray-200 pl-3 hidden sm:block">
+                        <span class="text-[9px] uppercase font-bold tracking-wider text-orange-600 block">Formación Profesional</span>
+                        <h1 class="text-xs font-bold text-[#00324d]">Promoción y Ejercicio de los DDHH y DIH</h1>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <span id="points-display" class="font-bold text-orange-600">Puntos: 0</span>
+                </div>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                <div id="main-progress" class="bg-orange-500 h-2.5 rounded-full progress-bar" style="width: 33%"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto p-4 pb-32">
+
+        <!-- REGISTRO DE NAVEGACIÓN SUPERIOR (Estilo píldoras premium adaptadas a tu paleta clara) -->
+        <nav class="mb-8 bg-white border border-gray-200 rounded-2xl p-3 shadow-sm" aria-label="Navegación entre micros de aprendizaje">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 relative">
+                <!-- Conector trasero lineal (para pantallas medianas/grandes) -->
+                <div class="hidden md:block absolute top-1/2 left-6 right-6 h-0.5 bg-gray-100 -translate-y-1/2 z-0"></div>
+
+                <!-- Micro 1 -->
+                <button id="nav-btn-1" onclick="navigateToStep(1)" class="relative z-10 flex items-center gap-3 p-3 rounded-xl transition-all text-left border border-orange-500/30 bg-orange-50 text-[#00324d]">
+                    <span id="nav-num-1" class="flex-shrink-0 w-8 h-8 rounded-lg bg-[#00324d] text-white font-black flex items-center justify-center shadow-sm text-sm">1</span>
+                    <div class="min-w-0">
+                        <p class="text-[9px] uppercase font-bold tracking-wider text-[#ff6b00]">Micro 1: El Reto</p>
+                        <h4 class="text-xs font-bold truncate">Fase Diagnóstica</h4>
+                    </div>
+                </button>
+
+                <!-- Micro 2 -->
+                <button id="nav-btn-2" onclick="navigateToStep(2)" class="relative z-10 flex items-center gap-3 p-3 rounded-xl transition-all text-left border border-gray-100 text-gray-400 hover:text-gray-600 hover:bg-gray-50">
+                    <span id="nav-num-2" class="flex-shrink-0 w-8 h-8 rounded-lg bg-gray-100 text-gray-500 font-bold flex items-center justify-center text-sm">2</span>
+                    <div class="min-w-0">
+                        <p class="text-[9px] uppercase font-bold tracking-wider text-gray-500">Micro 2: Contenido</p>
+                        <h4 class="text-xs font-bold truncate">Fase Formativa</h4>
+                    </div>
+                </button>
+
+                <!-- Micro 3 -->
+                <button id="nav-btn-3" onclick="navigateToStep(3)" class="relative z-10 flex items-center gap-3 p-3 rounded-xl transition-all text-left border border-gray-100 text-gray-400 hover:text-gray-600 hover:bg-gray-50">
+                    <span id="nav-num-3" class="flex-shrink-0 w-8 h-8 rounded-lg bg-gray-100 text-gray-500 font-bold flex items-center justify-center text-sm">3</span>
+                    <div class="min-w-0">
+                        <p class="text-[9px] uppercase font-bold tracking-wider text-gray-500">Micro 3: Aplicación</p>
+                        <h4 class="text-xs font-bold truncate">Laboratorio</h4>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Progreso de la sesión interactivo -->
+            <div class="mt-4 px-2 pt-2 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-500">
+                <div class="flex items-center gap-2">
+                    <span>Progreso de la sesión:</span>
+                    <div class="w-24 bg-gray-100 h-2 rounded-full overflow-hidden">
+                        <div id="session-progress-bar" class="bg-[#ff6b00] h-full rounded-full transition-all duration-300" style="width: 33%"></div>
+                    </div>
+                </div>
+                <span id="progress-percentage-text" class="font-bold text-[#ff6b00]">33% completado</span>
+            </div>
+        </nav>
+
+        <!-- MICRO 1: EL RETO Y EVALUACIÓN DIAGNÓSTICA (5 min) -->
+        <section id="step-1" class="step-active">
+            <div class="mb-8 text-center">
+                <span class="bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-sm font-semibold tracking-wide uppercase">Micro 1: El Reto</span>
+                <h1 class="text-3xl font-bold mt-4 text-slate-900">¿Sabrías actuar bajo fuego?</h1>
+            </div>
+
+            <!-- Desafío del Día -->
+            <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-lg shadow-md mb-6">
+                <div class="flex items-start">
+                    <div class="flex-shrink-0">
+                        <svg class="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                        </svg>
+                    </div>
+                    <div class="ml-4">
+                        <h2 class="text-lg font-bold text-blue-800">Desafío del Día: El Dilema de la Ambulancia</h2>
+                        <p class="mt-2 text-blue-700 leading-relaxed">
+                            Imagina que trabajas en una zona de conflicto. Una ambulancia civil que transporta a un herido es detenida en un retén. El comandante a cargo exige revisar al herido bajo sospecha de ser un combatiente enemigo. 
+                            <strong>¿Qué norma protege a esa misión médica? ¿Es un tema de Derechos Humanos o de DIH?</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recordatorio Pedagógico -->
+            <div class="sena-card bg-white p-6 rounded-lg shadow-sm border border-gray-100 mb-6">
+                <h3 class="font-semibold mb-3">Recordemos...</h3>
+                <p class="text-slate-600">En sesiones anteriores vimos la dignidad humana como base de la sociedad. Hoy llevaremos ese concept al límite: la guerra y la protección internacional.</p>
+            </div>
+
+            <!-- UBICACIÓN DE IMAGEN CORREGIDA -->
+            <div class="my-6">
+                <div class="overflow-hidden rounded-2xl border border-gray-200 shadow-md bg-white">
+                    <img id="portada-img" src="imágenes/portada.jpg" alt="[Representación de los Derechos Humanos y el Derecho Internacional Humanitario]" class="w-full h-auto object-cover max-h-[400px]" onerror="handleImageError(this)">
+                </div>
+            </div>
+
+            <!-- EVALUACIÓN DIAGNÓSTICA (Saber previo - Sin puntaje - WCAG 2.5.3) -->
+            <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm mt-8" id="diagnostic-card">
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>
+                    <h3 class="text-lg font-bold text-slate-900" id="diagnostic-title">Sondeo de Saberes Previos</h3>
+                </div>
+                <p class="text-slate-600 text-sm mb-4">Antes de ver el contenido técnico, responde según tu experiencia: ¿Qué marco consideras que protege a la ambulancia civil en esta situación de conflicto?</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3" role="radiogroup" aria-labelledby="diagnostic-title">
+                    <button onclick="submitDiagnostic(1, this)" aria-label="Opción 1: Derechos Humanos" class="diagnostic-opt text-left p-4 border rounded-xl hover:bg-slate-50 hover:border-orange-300 transition-all focus:ring-2 focus:ring-orange-500 bg-white">
+                        <span class="font-bold text-orange-600 block mb-1">A. Derechos Humanos</span>
+                        <span class="text-xs text-slate-500">Protección universal del individuo frente al Estado en todo momento.</span>
+                    </button>
+                    <button onclick="submitDiagnostic(2, this)" aria-label="Opción 2: Derecho Internacional Humanitario" class="diagnostic-opt text-left p-4 border rounded-xl hover:bg-slate-50 hover:border-orange-300 transition-all focus:ring-2 focus:ring-orange-500 bg-white">
+                        <span class="font-bold text-orange-600 block mb-1">B. Derecho Internacional Humanitario</span>
+                        <span class="text-xs text-slate-500">Normativa específica aplicable exclusivamente en conflictos armados.</span>
+                    </button>
+                </div>
+                
+                <div id="diagnostic-feedback" class="mt-4 p-4 bg-slate-50 rounded-xl text-slate-700 text-sm hidden transition-all" role="status"></div>
+            </div>
+
+            <button id="btn-goto-micro2" disabled onclick="navigateToStep(2)" class="mt-8 w-full bg-gray-400 text-white font-bold py-4 rounded-xl cursor-not-allowed transition-all flex justify-center items-center gap-2">
+                Completa el sondeo previo para continuar
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </button>
+        </section>
+
+        <!-- MICRO 2: EL CONTENIDO Y EVALUACIÓN FORMATIVA (10 min) -->
+        <section id="step-2" class="step-inactive">
+            <div class="mb-8 text-center">
+                <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-semibold tracking-wide uppercase">Micro 2: El Contenido</span>
+                <h1 class="text-3xl font-bold mt-4 text-slate-900">Fundamentos Técnicos</h1>
+                <p class="text-slate-500 mt-2 italic">Objetivo: Diferenciar marcos normativos de DDHH y DIH para su aplicación profesional.</p>
+            </div>
+
+            <!-- Tabs Interactivos -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mb-6">
+                <div class="flex border-b" role="tablist">
+                    <button onclick="toggleTab('tab-ddhh')" id="btn-tab-ddhh" role="tab" aria-selected="true" aria-controls="tab-ddhh" class="flex-1 py-4 text-center font-semibold bg-gray-50 border-b-2 border-orange-500 text-orange-600 focus:outline-none">Derechos Humanos (DDHH)</button>
+                    <button onclick="toggleTab('tab-dih')" id="btn-tab-dih" role="tab" aria-selected="false" aria-controls="tab-dih" class="flex-1 py-4 text-center font-semibold text-slate-500 hover:bg-gray-50 transition-colors focus:outline-none">DIH</button>
+                </div>
+
+                <!-- Tab DDHH -->
+                <div id="tab-ddhh" role="tabpanel" aria-labelledby="btn-tab-ddhh" class="p-6 space-y-4">
+                    <h3 class="text-xl font-bold text-slate-900">Derechos Humanos</h3>
+                    <p class="text-slate-600">Son derechos inherentes a todos los seres humanos, sin distinción alguna. Rigen en todo momento (paz y conflicto).</p>
+                    <ul class="list-disc ml-5 space-y-2 text-slate-600">
+                        <li><strong>Universalidad:</strong> Para todos, en todo lugar.</li>
+                        <li><strong>Inalienables:</strong> No se pueden renunciar ni quitar de forma legítima.</li>
+                        <li><strong>Protección:</strong> El Estado es el principal obligado a respetarlos y garantizarlos.</li>
+                    </ul>
+                </div>
+
+                <!-- Tab DIH -->
+                <div id="tab-dih" role="tabpanel" aria-labelledby="btn-tab-dih" class="hidden p-6 space-y-4">
+                    <h3 class="text-xl font-bold text-slate-900">Derecho Internacional Humanitario</h3>
+                    <p class="text-slate-600">Es el "Derecho de la Guerra" o *lex specialis*. Solo se aplica en situaciones de <strong>Conflicto Armado</strong>.</p>
+                    
+                    <div class="bg-amber-50 p-4 rounded-lg border border-amber-200">
+                        <p id="dih-pista" class="text-amber-800 text-sm"><strong>Pista Técnica:</strong> El DIH limita los medios y métodos de combate para proteger a quienes no participan en las hostilidades (civiles, médicos, heridos).</p>
+                    </div>
+
+                    <!-- RECURSO AUDIOVISUAL DE APOYO 1 -->
+                    <div class="mt-4 p-4 bg-slate-900 rounded-xl" aria-describedby="dih-pista">
+                        <p class="text-white text-sm font-semibold mb-3 flex items-center gap-2">
+                            <span class="inline-block w-2.5 h-2.5 rounded-full bg-orange-500 animate-pulse"></span>
+                            Recurso Audiovisual de Apoyo:
+                        </p>
+                        <div class="video-container">
+                            <video id="video-leyes-guerra" controls poster="https://via.placeholder.com/800x450/00324d/ffffff?text=Las+leyes+de+la+guerra">
+                                <source src="videos/video 2.mp4" type="video/mp4">
+                                <source src="videos/video2.mp4" type="video/mp4">
+                                Tu navegador no soporta el formato de video.
+                            </video>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Acordeón para Orientación -->
+            <div class="mt-6 space-y-2">
+                <button onclick="toggleAccordion('orientacion')" aria-expanded="false" aria-controls="orientacion" class="w-full flex justify-between items-center p-4 bg-slate-100 rounded-lg font-semibold text-slate-700 hover:bg-slate-200 transition-colors">
+                    ¿Cómo diferenciar si es DDHH o DIH? 
+                    <span id="accordion-icon" class="font-bold">+</span>
+                </button>
+                <div id="orientacion" class="hidden p-4 bg-white border border-slate-100 rounded-lg text-slate-600 text-sm space-y-4 leading-relaxed">
+                    <p>
+                        Usa la regla del <strong>Contexto</strong>: 
+                        Si hay un conflicto armado activo, el DIH actúa como norma de protección de las víctimas del conflicto. Si estamos en tiempos de paz, prevalece el marco general de DDHH. Ambos coexisten para proteger la dignidad.
+                    </p>
+
+                    <!-- RECURSO AUDIOVISUAL DE APOYO 2 -->
+                    <div class="mt-4 p-4 bg-slate-900 rounded-xl">
+                        <p class="text-white text-xs font-semibold mb-2 flex items-center gap-2">
+                            <span class="inline-block w-2 h-2 rounded-full bg-blue-400"></span>
+                            Marco de Aplicación en Colombia (CICR):
+                        </p>
+                        <div class="video-container">
+                            <video id="video-dih-colombia" controls poster="https://via.placeholder.com/800x450/00324d/ffffff?text=DIH+y+DDHH+en+Colombia">
+                                <source src="videos/video 1.mp4" type="video/mp4">
+                                <source src="videos/video1.mp4" type="video/mp4">
+                                Tu navegador no soporta el formato de video.
+                            </video>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EVALUACIÓN FORMATIVA AUTOMATIZADA -->
+            <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 mt-12 space-y-6">
+                <div class="border-b pb-3 border-slate-200">
+                    <h3 class="text-lg font-bold text-slate-900">Validación Formativa de Conceptos</h3>
+                    <p class="text-xs text-slate-500 mt-1">Valida lo aprendido con feedback inmediato antes de avanzar a la fase práctica.</p>
+                </div>
+
+                <!-- Pregunta Formativa 1 -->
+                <div class="space-y-3" id="formative-q1-block">
+                    <p class="font-semibold text-sm text-slate-800">1. ¿En qué escenario se activa rigurosamente el Derecho Internacional Humanitario (DIH)?</p>
+                    <div class="grid grid-cols-1 gap-2">
+                        <button onclick="checkFormative(1, false, this, 'El DIH no aplica de forma general en tiempos de paz, ese es el campo primario de los DDHH.')" class="formative-q1 text-left p-3 text-sm border rounded-lg bg-white hover:bg-slate-100 transition-all focus:ring-2 focus:ring-orange-500">
+                            A. En tiempos de paz y prosperidad democrática.
+                        </button>
+                        <button onclick="checkFormative(1, true, this, '¡Correcto! El DIH limita los métodos y protege a las víctimas únicamente en Conflictos Armados.')" class="formative-q1 text-left p-3 text-sm border rounded-lg bg-white hover:bg-slate-100 transition-all focus:ring-2 focus:ring-orange-500">
+                            B. Exclusivamente en situaciones de Conflicto Armado (Nacional o Internacional).
+                        </button>
+                        <button onclick="checkFormative(1, false, this, 'El DIH no regula crímenes domésticos comunes ordinarios, sino situaciones de guerra armada.')" class="formative-q1 text-left p-3 text-sm border rounded-lg bg-white hover:bg-slate-100 transition-all focus:ring-2 focus:ring-orange-500">
+                            C. Ante cualquier delito civil o alteración menor del orden público.
+                        </button>
+                    </div>
+                    <div class="formative-feedback text-xs font-semibold p-3 rounded-lg hidden"></div>
+                </div>
+
+                <!-- Pregunta Formativa 2 -->
+                <div class="space-y-3" id="formative-q2-block">
+                    <p class="font-semibold text-sm text-slate-800">2. Cuando afirmamos que un derecho humano es "Inalienable", significa que:</p>
+                    <div class="grid grid-cols-1 gap-2">
+                        <button onclick="checkFormative(2, true, this, '¡Correcto! Son inherentes a la existencia humana y nadie puede ser despojado legítimamente de ellos.')" class="formative-q2 text-left p-3 text-sm border rounded-lg bg-white hover:bg-slate-100 transition-all focus:ring-2 focus:ring-orange-500">
+                            A. Ninguna persona puede ser despojada legalmente de sus derechos fundamentales.
+                        </button>
+                        <button onclick="checkFormative(2, false, this, 'Falso. Las leyes locales no pueden deshacer o revocar unilateralmente los derechos universales inalienables.')" class="formative-q2 text-left p-3 text-sm border rounded-lg bg-white hover:bg-slate-100 transition-all focus:ring-2 focus:ring-orange-500">
+                            B. Pueden revocarse temporalmente mediante leyes del congreso o asambleas.
+                        </button>
+                        <button onclick="checkFormative(2, false, this, 'No, la inalienabilidad es un principio inherente y permanente, no dependiente de la edad.')" class="formative-q2 text-left p-3 text-sm border rounded-lg bg-white hover:bg-slate-100 transition-all focus:ring-2 focus:ring-orange-500">
+                            C. Aplican únicamente a las poblaciones vulnerables de la tercera edad.
+                        </button>
+                    </div>
+                    <div class="formative-feedback text-xs font-semibold p-3 rounded-lg hidden"></div>
+                </div>
+
+                <!-- PANTALLA DE RESUMEN DIFERIDO Y ESTADO -->
+                <div id="deferred-summary" class="hidden p-5 bg-blue-50 border border-blue-200 rounded-xl space-y-3">
+                    <h4 class="font-bold text-blue-950 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-blue-700" fill="currentColor" viewBox="0 0 20 20"><path d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"/></svg>
+                        Resumen de Desempeño Técnico - Formativo
+                    </h4>
+                    <p class="text-xs text-blue-900 leading-relaxed" id="deferred-summary-text"></p>
+                    <div class="text-xs space-y-1 text-blue-950 font-semibold" id="deferred-recommendations"></div>
+                </div>
+            </div>
+
+            <button id="btn-goto-micro3" disabled onclick="navigateToStep(3)" class="mt-8 w-full bg-gray-400 text-white font-bold py-4 rounded-xl cursor-not-allowed transition-all">
+                Completa la validación formativa para habilitar la práctica
+            </button>
+        </section>
+
+        <!-- MICRO 3: LA APLICACIÓN Y TOMA DE DECISIONES (10 min) -->
+        <section id="step-3" class="step-inactive">
+            <div class="mb-8 text-center">
+                <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-sm font-semibold tracking-wide uppercase">Micro 3: Aplicación</span>
+                <h1 class="text-3xl font-bold mt-4 text-slate-900">Laboratorio de Decisiones</h1>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-200">
+                <p class="mb-6 text-lg font-medium leading-relaxed">
+                    Situación Práctica: Retomemos el "Dilema de la Ambulancia" del Micro 1. Un herido civil requiere paso prioritario, pero las fuerzas armadas ejercen control territorial inmediato. 
+                    <strong>Como observador de campo, emite una toma de decisión amparada técnicamente:</strong>
+                </p>
+                
+                <div class="space-y-4">
+                    <div class="p-4 border-2 border-gray-100 rounded-xl hover:border-orange-500 cursor-pointer transition-all bg-white" onclick="selectPractice(1, this)">
+                        <span class="block font-bold text-slate-900">Opción A:</span>
+                        <span class="text-slate-600 block text-sm mt-1">Someterse a la revisión directa del herido argumentando que la autoridad militar de zona de guerra siempre prevalece por sobre cualquier normativa.</span>
+                    </div>
+                    <div class="p-4 border-2 border-gray-100 rounded-xl hover:border-orange-500 cursor-pointer transition-all bg-white" onclick="selectPractice(2, this)">
+                        <span class="block font-bold text-slate-900">Opción B:</span>
+                        <span class="text-slate-600 block text-sm mt-1">Invocar de manera hostil y confrontacional el marco constitucional general de DDHH frente a los soldados armados del retén territorial.</span>
+                    </div>
+                    <div class="p-4 border-2 border-gray-100 rounded-xl hover:border-orange-500 cursor-pointer transition-all bg-white" onclick="selectPractice(3, this)">
+                        <span class="block font-bold text-slate-900">Opción C:</span>
+                        <span class="text-slate-600 block text-sm mt-1">Invocar con prudencia técnica y diplomacia humanitaria el DIH y el principio de Distinción (Convenios de Ginebra). Explicar que la misión médica y el herido civil son neutrales y gozan de protección de paso.</span>
+                    </div>
+                </div>
+
+                <div id="practice-feedback" class="mt-6 hidden p-4 rounded-lg font-medium text-center"></div>
+            </div>
+
+            <!-- Botón de entrega de insignia -->
+            <button id="btn-final-evaluation" disabled onclick="triggerBadgeSequence()" class="mt-8 w-full bg-gray-400 text-white font-bold py-4 rounded-xl cursor-not-allowed transition-all">
+                Resuelve el laboratorio práctico para finalizar
+            </button>
+        </section>
+
+    </main>
+
+    <!-- BARRA DE CONTROLES INFERIOR FIJA -->
+    <footer class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-sm border-t border-gray-200 py-4 px-4 shadow-[0_-5px_15px_-3px_rgba(0,0,0,0.05)]">
+        <div class="max-w-4xl mx-auto flex items-center justify-between gap-4">
+            <!-- Botón Atrás -->
+            <button id="btn-back" onclick="navigateBack()" class="px-5 py-3 bg-white hover:bg-gray-50 border border-gray-200 text-xs font-bold text-slate-700 rounded-xl transition-all flex items-center gap-2 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                </svg>
+                Atrás
+            </button>
+
+            <!-- Esferas indicadoras discretas -->
+            <div class="hidden sm:flex items-center gap-1.5">
+                <span id="dot-1" class="w-2.5 h-2.5 rounded-full bg-[#ff6b00]"></span>
+                <span id="line-1" class="w-8 h-0.5 bg-gray-200"></span>
+                <span id="dot-2" class="w-2.5 h-2.5 rounded-full bg-gray-200"></span>
+                <span id="line-2" class="w-8 h-0.5 bg-gray-200"></span>
+                <span id="dot-3" class="w-2.5 h-2.5 rounded-full bg-gray-200"></span>
+            </div>
+
+            <!-- Botón Siguiente -->
+            <button id="btn-next" onclick="navigateForward()" class="px-5 py-3 bg-gray-100 text-gray-400 border border-gray-200 text-xs font-bold rounded-xl transition-all flex items-center gap-2 cursor-not-allowed" disabled>
+                <span id="btn-next-text">Sondeo pendiente</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                </svg>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Modal de Insignia Digital (Gamificación robusta) -->
+    <div id="badge-modal" class="fixed inset-0 bg-black bg-opacity-80 z-[100] hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-8 max-w-sm w-full text-center shadow-2xl transform transition-all scale-110">
+            <div class="w-24 h-24 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4 border-4 border-orange-500 animate-pulse">
+                <svg class="w-12 h-12 text-orange-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+            </div>
+            <h2 class="text-2xl font-bold text-slate-900">¡Felicidades, Aprendiz!</h2>
+            <p class="text-slate-600 mt-2 text-sm">Has demostrado dominio ético y competencia para la toma de decisiones críticas en el sector.</p>
+            <div class="my-4 bg-slate-50 p-3 rounded-lg border border-slate-100 text-left">
+                <p class="text-xs font-bold text-slate-700 uppercase tracking-wide">Insignia Digital:</p>
+                <p class="text-xs text-orange-600 font-semibold mt-0.5">Competencia Técnica en Promoción de DDHH y DIH</p>
+                <p class="text-[10px] text-slate-400 mt-1 uppercase tracking-widest font-bold">Certificado Virtual SENA</p>
+            </div>
+            <button onclick="closeModal()" class="mt-4 w-full bg-slate-900 hover:bg-slate-800 text-white py-3 rounded-xl font-bold transition-colors">Cerrar y ver resultados</button>
+        </div>
+    </div>
+
+    <script>
+        // Variables Globales de Estado y Gamificación
+        let currentPoints = 0;
+        let currentStep = 1;
+        let diagnosticResponded = false;
+        let practiceSolved = false;
+        
+        // Estado de evaluación formativa (Micro 2)
+        const formativeState = {
+            q1: { answered: false, correct: null },
+            q2: { answered: false, correct: null }
+        };
+
+        /**
+         * Manejador de errores para la imagen de portada con redundancia
+         */
+        function handleImageError(img) {
+            img.onerror = null;
+            const fallbackSources = [
+                'imágenes/portada.jpg',
+                'imagenes/portada.jpg',
+                'portada.jpg',
+                'https://images.unsplash.com/photo-1450133064473-71024230f91b?w=800&auto=format&fit=crop&q=60'
+            ];
+            let idx = 0;
+            function loadNext() {
+                if (idx < fallbackSources.length) {
+                    img.src = fallbackSources[idx++];
+                }
+            }
+            loadNext();
+        }
+
+        /**
+         * Manejador de errores para el logo institucional
+         */
+        function handleLogoError(img) {
+            img.onerror = null;
+            const fallbackLogoUrls = [
+                'imágenes/sena.png',
+                'imagenes/sena.png',
+                'sena.png',
+                'https://upload.wikimedia.org/wikipedia/commons/8/83/SENA_logo.svg'
+            ];
+            let index = 0;
+            function loadNext() {
+                if (index < fallbackLogoUrls.length) {
+                    img.src = fallbackLogoUrls[index++];
+                }
+            }
+            loadNext();
+        }
+
+        /**
+         * Lector de estado por accesibilidad WCAG 4.1.3 (Status Messages)
+         */
+        function announceStateChange(message) {
+            const announcer = document.getElementById('accessible-announcer');
+            if (announcer) {
+                announcer.innerText = message;
+            }
+        }
+
+        /**
+         * Lógica de Navegación (SPA Style)
+         * Controla la visibilidad de los pasos y la actualización de los botones superiores e inferiores
+         */
+        function navigateToStep(targetStep) {
+            // Validar paso secuencial para que no se salten de paso sin responder las evaluaciones
+            if (targetStep === 2 && !diagnosticResponded) {
+                announceStateChange("Primero debes completar el sondeo diagnóstico.");
+                return;
+            }
+            if (targetStep === 3 && (!formativeState.q1.answered || !formativeState.q2.answered)) {
+                announceStateChange("Primero debes completar la validación formativa.");
+                return;
+            }
+
+            // Pausar todos los videos activos al cambiar de sección
+            const activeVideos = document.querySelectorAll('video');
+            activeVideos.forEach(video => video.pause());
+
+            // Ocultar actual, mostrar siguiente
+            document.getElementById(`step-${currentStep}`).classList.replace('step-active', 'step-inactive');
+            document.getElementById(`step-${targetStep}`).classList.replace('step-inactive', 'step-active');
+            
+            currentStep = targetStep;
+            
+            // Actualizar diseño de botones superiores (Píldoras)
+            for (let i = 1; i <= 3; i++) {
+                const btn = document.getElementById(`nav-btn-${i}`);
+                const num = document.getElementById(`nav-num-${i}`);
+                
+                if (i === currentStep) {
+                    // Activo
+                    btn.className = "relative z-10 flex items-center gap-3 p-3 rounded-xl transition-all text-left border border-orange-500/30 bg-orange-50 text-[#00324d]";
+                    num.className = "flex-shrink-0 w-8 h-8 rounded-lg bg-[#00324d] text-white font-black flex items-center justify-center shadow-sm text-sm";
+                } else {
+                    // Validar si ya está desbloqueado para pintarlo interactivo
+                    let isUnlocked = (i === 1) || (i === 2 && diagnosticResponded) || (i === 3 && formativeState.q1.answered && formativeState.q2.answered);
+                    if (isUnlocked) {
+                        btn.className = "relative z-10 flex items-center gap-3 p-3 rounded-xl transition-all text-left border border-gray-200 bg-white text-[#00324d] hover:bg-gray-50";
+                        num.className = "flex-shrink-0 w-8 h-8 rounded-lg bg-orange-100 text-[#ff6b00] font-bold flex items-center justify-center text-sm";
+                    } else {
+                        btn.className = "relative z-10 flex items-center gap-3 p-3 rounded-xl transition-all text-left border border-gray-100 text-gray-300 bg-white cursor-not-allowed opacity-50";
+                        num.className = "flex-shrink-0 w-8 h-8 rounded-lg bg-gray-50 text-gray-400 font-normal flex items-center justify-center text-sm";
+                    }
+                }
+            }
+            
+            // Actualizar la barra de progreso y esferas de pie
+            updateFooterTimeline();
+            updateFooterNavigation();
+            
+            window.scrollTo(0, 0);
+            announceStateChange(`Navegación completada a la sección ${targetStep}.`);
+        }
+
+        /**
+         * Alternancia de pestañas teóricas
+         */
+        function toggleTab(tabId) {
+            const tabs = ['tab-ddhh', 'tab-dih'];
+            tabs.forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+                document.getElementById(`btn-${id}`).className = "flex-1 py-4 text-center font-semibold text-slate-500 hover:bg-gray-50 transition-colors focus:outline-none";
+                document.getElementById(`btn-${id}`).setAttribute('aria-selected', 'false');
+            });
+
+            document.getElementById(tabId).classList.remove('hidden');
+            const targetBtn = document.getElementById(`btn-${tabId}`);
+            targetBtn.className = "flex-1 py-4 text-center font-semibold bg-gray-50 border-b-2 border-orange-500 text-orange-600 focus:outline-none";
+            targetBtn.setAttribute('aria-selected', 'true');
+        
+            // Pausar videos al cambiar de pestaña
+            const activeVideos = document.querySelectorAll('video');
+            activeVideos.forEach(video => video.pause());
+        }
+
+        /**
+         * Alternancia de acordeón explicativo
+         */
+        function toggleAccordion(id) {
+            const el = document.getElementById(id);
+            const icon = document.getElementById('accordion-icon');
+            const isHidden = el.classList.contains('hidden');
+            const button = document.querySelector('[aria-controls="orientacion"]');
+            
+            if (isHidden) {
+                el.classList.remove('hidden');
+                icon.textContent = "-";
+                button.setAttribute('aria-expanded', 'true');
+            } else {
+                el.classList.add('hidden');
+                icon.textContent = "+";
+                button.setAttribute('aria-expanded', 'false');
+                const videoInside = el.querySelector('video');
+                if (videoInside) videoInside.pause();
+            }
+        }
+
+        /**
+         * Micro 1: Evaluación diagnóstica inicial sin puntuación
+         */
+        function submitDiagnostic(option, element) {
+            if (diagnosticResponded) return;
+            
+            diagnosticResponded = true;
+            
+            const options = document.querySelectorAll('.diagnostic-opt');
+            options.forEach(opt => {
+                opt.disabled = true;
+                opt.classList.add('opacity-50');
+            });
+
+            element.classList.remove('opacity-50');
+            element.classList.add('border-orange-500', 'bg-orange-50');
+
+            const feedback = document.getElementById('diagnostic-feedback');
+            feedback.classList.remove('hidden');
+            
+            feedback.innerHTML = `
+                <p class="font-bold text-slate-900 mb-1">¡Gracias por participar en el diagnóstico inicial!</p>
+                <p class="text-xs leading-relaxed">Tu saber previo es fundamental para conectar conceptos. En esta microsesión analizaremos los marcos bajo los cuales la misión médica goza de neutralidad protegida por el DIH. Avancemos al Micro 2 para ver la teoría formal.</p>
+            `;
+
+            const navBtn = document.getElementById('btn-goto-micro2');
+            navBtn.disabled = false;
+            navBtn.classList.remove('bg-gray-400', 'cursor-not-allowed');
+            navBtn.classList.add('bg-slate-900', 'hover:bg-slate-800', 'cursor-pointer');
+            navBtn.textContent = "Continuar al Contenido Técnico";
+
+            updateFooterNavigation();
+            announceStateChange("Evaluación diagnóstica completada. Navegación al Micro 2 desbloqueada.");
+        }
+
+        /**
+         * Micro 2: Validación Formativa con retroalimentación inmediata
+         */
+        function checkFormative(qNumber, isCorrect, element, explanation) {
+            const classGroup = qNumber === 1 ? 'formative-q1' : 'formative-q2';
+            const stateProp = qNumber === 1 ? 'q1' : 'q2';
+
+            if (formativeState[stateProp].answered) return;
+
+            formativeState[stateProp].answered = true;
+            formativeState[stateProp].correct = isCorrect;
+
+            const groupButtons = document.querySelectorAll(`.${classGroup}`);
+            groupButtons.forEach(btn => btn.disabled = true);
+
+            const block = document.getElementById(`formative-${stateProp}-block`);
+            const feedbackContainer = block.querySelector('.formative-feedback');
+            
+            feedbackContainer.classList.remove('hidden');
+
+            if (isCorrect) {
+                element.className = `${classGroup} text-left p-3 text-sm border-2 border-green-500 bg-green-50 rounded-lg text-slate-800 font-semibold focus:outline-none w-full`;
+                feedbackContainer.className = "formative-feedback text-xs font-medium p-3 rounded-lg bg-green-100 text-green-900 flex items-center gap-2 mt-2";
+                feedbackContainer.innerHTML = `
+                    <svg class="w-5 h-5 flex-shrink-0 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    <span>${explanation}</span>
+                `;
+                addPoints(100);
+                announceStateChange(`Respuesta correcta para la pregunta ${qNumber}. ${explanation}`);
+            } else {
+                element.className = `${classGroup} text-left p-3 text-sm border-2 border-red-500 bg-red-50 rounded-lg text-slate-800 font-semibold focus:outline-none w-full`;
+                feedbackContainer.className = "formative-feedback text-xs font-medium p-3 rounded-lg bg-red-100 text-red-900 flex items-center gap-2 mt-2";
+                feedbackContainer.innerHTML = `
+                    <svg class="w-5 h-5 flex-shrink-0 text-red-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    <span>${explanation}</span>
+                `;
+                announceStateChange(`Respuesta incorrecta para la pregunta ${qNumber}.`);
+            }
+
+            evaluateMicro2Completion();
+        }
+
+        /**
+         * Evaluación del Micro 2 para permitir el salto de sección
+         */
+        function evaluateMicro2Completion() {
+            if (formativeState.q1.answered && formativeState.q2.answered) {
+                const summary = document.getElementById('deferred-summary');
+                const summaryText = document.getElementById('deferred-summary-text');
+                summary.classList.remove('hidden');
+
+                let correctCount = 0;
+                if (formativeState.q1.correct) correctCount++;
+                if (formativeState.q2.correct) correctCount++;
+
+                if (correctCount === 2) {
+                    summaryText.innerText = "¡Excelente! Has respondido correctamente ambas preguntas. Tienes bases teóricas sólidas para la toma de decisiones prácticas.";
+                } else {
+                    summaryText.innerText = `Has completado la validación teórica con ${correctCount} de 2 aciertos. Te sugerimos revisar el contenido teórico antes de avanzar al laboratorio de decisiones.`;
+                }
+
+                const btn = document.getElementById('btn-goto-micro3');
+                btn.disabled = false;
+                btn.className = "mt-8 w-full bg-[#00324d] hover:bg-[#002235] text-white font-bold py-4 rounded-xl transition-all cursor-pointer";
+                btn.textContent = "Continuar al Laboratorio de Decisiones";
+                
+                updateFooterNavigation();
+                announceStateChange("Evaluación del Micro 2 finalizada. Siguiente fase desbloqueada.");
+            }
+        }
+
+        /**
+         * Selección de práctica del Laboratorio de Campo (Micro 3)
+         */
+        function selectPractice(opt, card) {
+            if (practiceSolved) return;
+            practiceSolved = true;
+
+            const listCards = card.parentElement.children;
+            for (let element of listCards) {
+                element.classList.add('opacity-50');
+            }
+            card.classList.remove('opacity-50');
+
+            const feedback = document.getElementById('practice-feedback');
+            feedback.classList.remove('hidden');
+
+            if (opt === 3) {
+                card.classList.add('border-green-500', 'bg-green-50');
+                feedback.className = "mt-6 p-4 rounded-lg font-medium text-center bg-green-100 text-green-950 border border-green-200 text-sm";
+                feedback.innerText = "¡Excelente elección! Invocando el DIH y los Convenios de Ginebra proteges de forma diplomática y legal la neutralidad de la misión médica sin escalar el conflicto armado. (+200 XP)";
+                addPoints(200);
+            } else {
+                card.classList.add('border-red-500', 'bg-red-50');
+                feedback.className = "mt-6 p-4 rounded-lg font-medium text-center bg-red-100 text-red-950 border border-red-200 text-sm";
+                feedback.innerText = "Opción desaconsejada. Esta decisión no aplica las normas técnicas de neutralidad del DIH y expone de forma directa la vida del herido civil.";
+            }
+
+            const btn = document.getElementById('btn-final-evaluation');
+            btn.disabled = false;
+            btn.className = "mt-8 w-full bg-[#ff6b00] hover:bg-[#e05e00] text-white font-bold py-4 rounded-xl transition-all cursor-pointer shadow-md";
+            btn.textContent = "Reclamar Insignia de Competencia";
+
+            updateFooterNavigation();
+            announceStateChange("Práctica del laboratorio resuelta.");
+        }
+
+        /**
+         * Sumar puntos de XP a la cabecera
+         */
+        function addPoints(pts) {
+            currentPoints += pts;
+            document.getElementById('points-display').innerText = `Puntos: ${currentPoints}`;
+        }
+
+        /**
+         * Mostrar modal de la insignia final
+         */
+        function triggerBadgeSequence() {
+            document.getElementById('badge-modal').classList.remove('hidden');
+            announceStateChange("Insignia desbloqueada. ¡Felicidades!");
+        }
+
+        /**
+         * Cerrar modal
+         */
+        function closeModal() {
+            document.getElementById('badge-modal').classList.add('hidden');
+        }
+
+        /**
+         * Lógica de actualización de botones inferiores y esferas
+         */
+        function updateFooterTimeline() {
+            const p1 = document.getElementById('dot-1');
+            const p2 = document.getElementById('dot-2');
+            const p3 = document.getElementById('dot-3');
+            const line1 = document.getElementById('line-1');
+            const line2 = document.getElementById('line-2');
+
+            p1.className = "w-2.5 h-2.5 rounded-full bg-gray-200";
+            p2.className = "w-2.5 h-2.5 rounded-full bg-gray-200";
+            p3.className = "w-2.5 h-2.5 rounded-full bg-gray-200";
+            line1.className = "w-8 h-0.5 bg-gray-200";
+            line2.className = "w-8 h-0.5 bg-gray-200";
+
+            if (currentStep >= 1) p1.className = "w-2.5 h-2.5 rounded-full bg-[#ff6b00]";
+            if (currentStep >= 2) {
+                line1.className = "w-8 h-0.5 bg-[#ff6b00]";
+                p2.className = "w-2.5 h-2.5 rounded-full bg-[#ff6b00]";
+            }
+            if (currentStep >= 3) {
+                line2.className = "w-8 h-0.5 bg-[#ff6b00]";
+                p3.className = "w-2.5 h-2.5 rounded-full bg-[#ff6b00]";
+            }
+        }
+
+        function updateFooterNavigation() {
+            const btnBack = document.getElementById('btn-back');
+            const btnNext = document.getElementById('btn-next');
+            const labelNext = document.getElementById('btn-next-text');
+            const progressPercentageVal = document.getElementById('progress-percentage-text');
+            const mainProgressBar = document.getElementById('main-progress');
+            const sessionProgressBar = document.getElementById('session-progress-bar');
+
+            // 1. Botón de retroceso
+            if (currentStep === 1) {
+                btnBack.disabled = true;
+                btnBack.classList.add('opacity-30', 'cursor-not-allowed');
+            } else {
+                btnBack.disabled = false;
+                btnBack.classList.remove('opacity-30', 'cursor-not-allowed');
+            }
+
+            // 2. Botón Siguiente y Barra de Progreso
+            let progressPercent = 33;
+
+            if (currentStep === 1) {
+                progressPercent = 33;
+                if (diagnosticResponded) {
+                    btnNext.disabled = false;
+                    btnNext.className = "px-5 py-3 bg-[#00324d] hover:bg-[#002235] text-white font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center gap-2 shadow-sm";
+                    labelNext.innerText = "Siguiente Fase";
+                } else {
+                    btnNext.disabled = true;
+                    btnNext.className = "px-5 py-3 bg-gray-100 text-gray-400 border border-gray-200 text-xs font-bold rounded-xl transition-all cursor-not-allowed flex items-center gap-2";
+                    labelNext.innerText = "Sondeo pendiente";
+                }
+            } else if (currentStep === 2) {
+                progressPercent = 66;
+                if (formativeState.q1.answered && formativeState.q2.answered) {
+                    btnNext.disabled = false;
+                    btnNext.className = "px-5 py-3 bg-[#00324d] hover:bg-[#002235] text-white font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center gap-2 shadow-sm";
+                    labelNext.innerText = "Laboratorio Práctico";
+                } else {
+                    btnNext.disabled = true;
+                    btnNext.className = "px-5 py-3 bg-gray-100 text-gray-400 border border-gray-200 text-xs font-bold rounded-xl transition-all cursor-not-allowed flex items-center gap-2";
+                    labelNext.innerText = "Completa la validación";
+                }
+            } else if (currentStep === 3) {
+                progressPercent = 100;
+                if (practiceSolved) {
+                    btnNext.disabled = false;
+                    btnNext.className = "px-5 py-3 bg-[#ff6b00] hover:bg-[#e05e00] text-white font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center gap-2 shadow-sm";
+                    labelNext.innerText = "Recibir Insignia";
+                } else {
+                    btnNext.disabled = true;
+                    btnNext.className = "px-5 py-3 bg-gray-100 text-gray-400 border border-gray-200 text-xs font-bold rounded-xl transition-all cursor-not-allowed flex items-center gap-2";
+                    labelNext.innerText = "Resuelve la práctica";
+                }
+            }
+
+            // Aplicar porcentajes reales en interfaz
+            progressPercentageVal.innerText = `${progressPercent}% completado`;
+            mainProgressBar.style.width = `${progressPercent}%`;
+            sessionProgressBar.style.width = `${progressPercent}%`;
+        }
+
+        function navigateBack() {
+            if (currentStep > 1) {
+                navigateToStep(currentStep - 1);
+            }
+        }
+
+        function navigateForward() {
+            if (currentStep === 3 && practiceSolved) {
+                triggerBadgeSequence();
+                return;
+            }
+            if (currentStep === 1 && diagnosticResponded) {
+                navigateToStep(2);
+            } else if (currentStep === 2 && formativeState.q1.answered && formativeState.q2.answered) {
+                navigateToStep(3);
+            }
+        }
+
+        // Ejecutar inicialización al cargar
+        window.onload = function() {
+            updateFooterTimeline();
+            updateFooterNavigation();
+        }
+    </script>
+</body>
+</html>
